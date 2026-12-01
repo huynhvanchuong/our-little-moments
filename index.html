@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f1eb" />
+  <title>Little Moments, Bigger Love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <audio id="bgMusic" src="audio/music.mp3" loop preload="auto"></audio>
+
+  <main>
+    <section class="cover" id="cover" aria-label="Cover page">
+      <div class="cover-glow"></div>
+      <div class="cover-content">
+        <p class="eyebrow">A LITTLE COLLECTION OF US</p>
+        <h1>Little Moments,<br><em>Bigger Love.</em></h1>
+        <p class="cover-copy">Some moments are too precious to be left behind.</p>
+        <button class="open-button" id="openButton" type="button">
+          <span>Open our memories</span><span class="arrow">↗</span>
+        </button>
+        <p class="cover-footnote">MADE WITH LOVE · JUST FOR US</p>
+      </div>
+      <div class="cover-decoration decoration-one"></div>
+      <div class="cover-decoration decoration-two"></div>
+    </section>
+
+    <section class="memories" id="memories" aria-hidden="true">
+      <header class="site-header">
+        <a class="wordmark" href="#top">LITTLE MOMENTS <span>♥</span></a>
+        <button class="music-button" id="musicButton" type="button" aria-label="Play or pause music">
+          <span class="music-icon">♫</span><span id="musicLabel">Play music</span>
+        </button>
+      </header>
+
+      <section class="intro" id="top">
+        <p class="eyebrow">OUR LITTLE STORY</p>
+        <h2>When <em>zh</em> còn FA</h2>
+        <p class="intro-copy">A few photos, a few videos, and a thousand little things worth remembering.</p>
+        <div class="scroll-cue">SCROLL TO REMEMBER <span>↓</span></div>
+      </section>
+
+      <div class="timeline" id="timeline">
+        <article class="memory-card reveal"><div class="memory-media"><img src="images/1.jpg" alt="Memory 1" loading="lazy"></div><p class="memory-caption">Khi zh còn FA</p></article>
+        <article class="memory-card reveal"><div class="memory-media"><img src="images/2.jpg" alt="Memory 2" loading="lazy"><img src="images/3.jpg" alt="Memory 3" loading="lazy"></div><p class="memory-caption">Những ngày đầu tiên</p></article>
+        <article class="memory-card reveal"><div class="memory-media"><img src="images/4.jpg" alt="Memory 4" loading="lazy"><img src="images/5.jpg" alt="Memory 5" loading="lazy"></div><div class="video-frame"><video controls playsinline preload="metadata" src="videos/1.mp4"></video></div><p class="memory-caption">Một chút bình yên bên nhau</p></article>
+        <article class="memory-card reveal"><div class="memory-media"><img src="images/6.jpg" alt="Memory 6" loading="lazy"></div><p class="memory-caption">Một ngày đáng nhớ</p></article>
+        <article class="memory-card reveal"><div class="memory-media"><img src="images/7.jpg" alt="Memory 7" loading="lazy"></div><p class="memory-caption">Thêm một kỷ niệm nhỏ</p></article>
+        <article class="memory-card reveal"><div class="video-frame"><video controls playsinline preload="metadata" src="videos/2.mp4"></video></div><p class="memory-caption">Khoảnh khắc muốn lưu giữ</p></article>
+        <article class="memory-card reveal"><div class="memory-media"><img src="images/8.jpg" alt="Memory 8" loading="lazy"></div><p class="memory-caption">Ở cạnh nhau</p></article>
+        <article class="memory-card reveal"><div class="memory-media"><img src="images/9.jpg" alt="Memory 9" loading="lazy"></div><p class="memory-caption">Những điều giản dị</p></article>
+        <article class="memory-card reveal"><div class="memory-media"><img src="images/10.jpg" alt="Memory 10" loading="lazy"></div><div class="video-frame"><video controls playsinline preload="metadata" src="videos/3.mp4"></video></div><p class="memory-caption">Cùng nhau tạo thêm câu chuyện</p></article>
+        <article class="memory-card reveal"><div class="memory-media"><img src="images/11.jpg" alt="Memory 11" loading="lazy"></div><p class="memory-caption">Một điều nhỏ, một niềm vui lớn</p></article>
+        <article class="memory-card reveal"><div class="memory-media"><img src="images/12.jpg" alt="Memory 12" loading="lazy"></div><p class="memory-caption">Và còn nhiều điều phía trước...</p></article>
+      </div>
+
+      <footer class="ending reveal">
+        <span class="ending-heart">♥</span>
+        <h2>To be continued<span>...</span></h2>
+        <p>Hết rồi, để sau rảnh up thêm.</p>
+        <small>WITH LOVE, ALWAYS</small>
+      </footer>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
