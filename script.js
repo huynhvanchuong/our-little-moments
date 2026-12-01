@@ -15,9 +15,9 @@ openButton.addEventListener('click', async () => {
   document.body.classList.add('story-open');
   try {
     await music.play();
-    musicLabel.textContent = 'Pause music';
+    musicLabel.textContent = 'Tắt';
   } catch (_) {
-    musicLabel.textContent = 'Play music';
+    musicLabel.textContent = 'Bật';
   }
   window.setTimeout(() => {
     cover.style.display = 'none';
@@ -28,11 +28,11 @@ openButton.addEventListener('click', async () => {
 
 musicButton.addEventListener('click', async () => {
   if (music.paused) {
-    try { await music.play(); musicLabel.textContent = 'Pause music'; }
+    try { await music.play(); musicLabel.textContent = 'Tắt'; }
     catch (_) { musicLabel.textContent = 'Tap to play'; }
   } else {
     music.pause();
-    musicLabel.textContent = 'Play music';
+    musicLabel.textContent = 'Bật';
   }
 });
 
@@ -53,14 +53,14 @@ document.querySelectorAll('video').forEach(video => {
   video.addEventListener('play', () => {
     resumeMusic = !music.paused;
     music.pause();
-    musicLabel.textContent = 'Play music';
+    musicLabel.textContent = 'Bật';
   });
   video.addEventListener('pause', () => {
-    if (resumeMusic) music.play().then(() => musicLabel.textContent = 'Pause music').catch(() => {});
+    if (resumeMusic) music.play().then(() => musicLabel.textContent = 'Tắt').catch(() => {});
     resumeMusic = false;
   });
   video.addEventListener('ended', () => {
-    if (resumeMusic) music.play().then(() => musicLabel.textContent = 'Pause music').catch(() => {});
+    if (resumeMusic) music.play().then(() => musicLabel.textContent = 'Tắt').catch(() => {});
     resumeMusic = false;
   });
 });
