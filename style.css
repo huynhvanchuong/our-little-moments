@@ -31,3 +31,37 @@
 .video-frame video:hover {
   transform: scale(1.025);
 }
+
+/* Khóa thanh tiêu đề trên điện thoại nằm gọn 1 dòng, không nhảy dòng */
+@media (max-width: 600px) {
+  .topbar,
+  header,
+  .header-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .topbar span,
+  .topbar p,
+  .topbar div:first-child,
+  header span,
+  header p,
+  .brand,
+  .couple-name {
+    white-space: nowrap;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+  }
+
+  #musicButton {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+}
+
