@@ -77,61 +77,7 @@ div:has(> #musicButton) {
 }
 
 /*/// 09/12/2026 edit thêm đồng hồ/////////////////////////////////////////////////////////////*/
-/* === ĐỒNG HỒ LẬT THẺ (FLIP CLOCK) MƯỢT MÀ === */
-.love-counter-box {
-  max-width: 600px;
-  margin: 24px auto 44px;
-  padding: 22px 16px;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(180, 140, 120, 0.22);
-  border-radius: 18px;
-  text-align: center;
-  box-shadow: 0 10px 28px rgba(90, 60, 45, 0.06);
-}
-
-.love-counter-title {
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #8c6a5d;
-  margin-bottom: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-
-.edit-date-btn {
-  background: none;
-  border: 1px solid rgba(180, 140, 120, 0.35);
-  border-radius: 999px;
-  padding: 2px 9px;
-  font-size: 11px;
-  color: #8c6a5d;
-  cursor: pointer;
-  text-transform: none;
-  letter-spacing: 0;
-  transition: background 0.25s ease;
-}
-
-.edit-date-btn:hover {
-  background: #f5ebe4;
-}
-
-.love-counter-grid {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 10px;
-}
-
-.counter-unit {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
-
-/* Khung thẻ lật 3D */
+/* Khung thẻ lật 3D đồng bộ tuyệt đối */
 .flip-card {
   position: relative;
   width: 100%;
@@ -141,9 +87,9 @@ div:has(> #musicButton) {
   font-size: 26px;
   font-weight: 700;
   color: #b56556;
-  perspective: 600px;
   box-shadow: 0 4px 10px rgba(90, 60, 45, 0.1);
   user-select: none;
+  font-variant-numeric: tabular-nums;
 }
 
 .flip-top,
@@ -155,7 +101,6 @@ div:has(> #musicButton) {
   width: 100%;
   height: 50%;
   overflow: hidden;
-  background: #fdf9f6;
   display: flex;
   justify-content: center;
   backface-visibility: hidden;
@@ -201,94 +146,50 @@ div:has(> #musicButton) {
   left: 0;
   right: 0;
   height: 1px;
-  background: rgba(140, 106, 93, 0.22);
-  z-index: 5;
+  background: rgba(140, 106, 93, 0.25);
+  z-index: 6;
   pointer-events: none;
 }
 
-/* Lá lật chuyển động mượt */
+/* Lá lật đồng bộ tốc độ giữa nửa trên và nửa dưới */
 .flip-leaf-front {
   z-index: 3;
-  transform-origin: bottom center;
+  transform-origin: 50% 100%;
+  transform: perspective(360px) rotateX(0deg);
 }
 
 .flip-leaf-back {
   z-index: 4;
-  transform-origin: top center;
-  transform: rotateX(90deg);
+  transform-origin: 50% 0%;
+  transform: perspective(360px) rotateX(90deg);
 }
 
 .flip-card.flipping .flip-leaf-front {
-  animation: flipDownFront 0.32s cubic-bezier(0.37, 0.01, 0.94, 0.35) forwards;
+  animation: flipDownFront 0.28s linear forwards;
 }
 
 .flip-card.flipping .flip-leaf-back {
-  animation: flipDownBack 0.32s cubic-bezier(0.15, 0.45, 0.28, 1) 0.32s forwards;
+  animation: flipDownBack 0.28s linear 0.28s forwards;
 }
 
 @keyframes flipDownFront {
-  0% { transform: rotateX(0deg); filter: brightness(1); }
-  100% { transform: rotateX(-90deg); filter: brightness(0.92); }
+  0% {
+    transform: perspective(360px) rotateX(0deg);
+    filter: brightness(1);
+  }
+  100% {
+    transform: perspective(360px) rotateX(-90deg);
+    filter: brightness(0.92);
+  }
 }
 
 @keyframes flipDownBack {
-  0% { transform: rotateX(90deg); filter: brightness(0.92); }
-  100% { transform: rotateX(0deg); filter: brightness(1); }
-}
-
-.counter-label {
-  font-size: 11px;
-  font-weight: 500;
-  color: #7a6860;
-}
-
-.love-total-days {
-  margin-top: 14px;
-  font-size: 13px;
-  color: #6e5b53;
-}
-
-.date-editor-panel {
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px dashed rgba(180, 140, 120, 0.3);
-  display: none;
-  gap: 8px;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.date-editor-panel.active {
-  display: flex;
-}
-
-.date-editor-panel input {
-  padding: 6px 10px;
-  border: 1px solid #d8c3b8;
-  border-radius: 8px;
-  font-size: 13px;
-  color: #4a3b35;
-  background: #fff;
-}
-
-.date-editor-panel button {
-  padding: 6px 14px;
-  border: none;
-  border-radius: 8px;
-  background: #b56556;
-  color: #fff;
-  font-size: 13px;
-  cursor: pointer;
-}
-
-@media (max-width: 520px) {
-  .love-counter-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px 8px;
+  0% {
+    transform: perspective(360px) rotateX(90deg);
+    filter: brightness(0.92);
   }
-  .flip-card {
-    height: 58px;
-    font-size: 23px;
+  100% {
+    transform: perspective(360px) rotateX(0deg);
+    filter: brightness(1);
   }
 }
