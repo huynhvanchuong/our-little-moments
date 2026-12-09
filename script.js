@@ -66,9 +66,8 @@ document.querySelectorAll('video').forEach(video => {
 });
 
 /*////////////////////////////////////////////edit 09/12/2026 add clock//////////////////////////////////////////////////////////////////////////////////*/
-// === ĐỒNG HỒ ĐẾM THỜI GIAN THỰC & CẬP NHẬT MỐC BẮT ĐẦU ===
+// === ĐỒNG HỒ LẬT THẺ THỜI GIAN THỰC & CẬP NHẬT MỐC BẮT ĐẦU ===
 (function initLoveCounter() {
-  // Mốc thời gian mặc định (Năm-Tháng-NgàyTGiờ:Phút). Bạn có thể sửa lại ở đây nếu muốn
   const DEFAULT_START = '2026-09-02T00:00';
   const STORAGE_KEY = 'our_little_moments_start_date';
 
@@ -76,6 +75,20 @@ document.querySelectorAll('video').forEach(video => {
 
   const timeline = document.querySelector('.timeline');
   if (!timeline) return;
+
+  function createFlipUnit(id, label) {
+    return `
+      <div class="counter-unit">
+        <div class="flip-card" id="${id}" data-val="00">
+          <div class="flip-top"><span>00</span></div>
+          <div class="flip-bottom"><span>00</span></div>
+          <div class="flip-leaf-front"><span>00</span></div>
+          <div class="flip-leaf-back"><span>00</span></div>
+        </div>
+        <span class="counter-label">${label}</span>
+      </div>
+    `;
+  }
 
   const box = document.createElement('section');
   box.className = 'love-counter-box reveal in-view';
@@ -85,12 +98,12 @@ document.querySelectorAll('video').forEach(video => {
       <button type="button" class="edit-date-btn" id="toggleEditDate">✎ Đổi mốc ngày</button>
     </div>
     <div class="love-counter-grid">
-      <div class="counter-unit"><span class="counter-num" id="cntYears">0</span><span class="counter-label">Năm</span></div>
-      <div class="counter-unit"><span class="counter-num" id="cntMonths">0</span><span class="counter-label">Tháng</span></div>
-      <div class="counter-unit"><span class="counter-num" id="cntDays">0</span><span class="counter-label">Ngày</span></div>
-      <div class="counter-unit"><span class="counter-num" id="cntHours">00</span><span class="counter-label">Giờ</span></div>
-      <div class="counter-unit"><span class="counter-num" id="cntMinutes">00</span><span class="counter-label">Phút</span></div>
-      <div class="counter-unit"><span class="counter-num" id="cntSeconds">00</span><span class="counter-label">Giây</span></div>
+      ${createFlipUnit('cntYears', 'Năm')}
+      ${createFlipUnit('cntMonths', 'Tháng')}
+      ${createFlipUnit('cntDays', 'Ngày')}
+      ${createFlipUnit('cntHours', 'Giờ')}
+      ${createFlipUnit('cntMinutes', 'Phút')}
+      ${createFlipUnit('cntSeconds', 'Giây')}
     </div>
     <div class="love-total-days" id="loveTotalDays"></div>
     <div class="date-editor-panel" id="dateEditorPanel">
@@ -99,7 +112,6 @@ document.querySelectorAll('video').forEach(video => {
     </div>
   `;
 
-  // Chèn đồng hồ ngay phía trên dòng thời gian kỷ niệm
   timeline.parentNode.insertBefore(box, timeline);
 
   const inputEl = document.getElementById('startDateInput');
@@ -115,16 +127,43 @@ document.querySelectorAll('video').forEach(video => {
     startDateStr = inputEl.value;
     localStorage.setItem(STORAGE_KEY, startDateStr);
     panelEl.classList.remove('active');
-    updateClock();
+    updateClock(true);
   });
 
-  function updateClock() {
+  function flipTo(id, newVal) {
+    const card = document.getElementById(id);
+    if (!card) return;
+    const currentVal = card.dataset.val;
+    if (currentVal === newVal) return;
+
+    const topSpan = card.querySelector('.flip-top span');
+    const bottomSpan = card.querySelector('.flip-bottom span');
+    const leafFrontSpan = card.querySelector('.flip-leaf-front span');
+    const leafBackSpan = card.querySelector('.flip-leaf-back span');
+
+    // Thiết lập số cũ và số mới trước khi lật
+    topSpan.textContent = newVal;
+    leafFrontSpan.textContent = currentVal;
+    leafBackSpan.textContent = newVal;
+    bottomSpan.textContent = currentVal;
+
+    card.classList.remove('flipping');
+    void card.offsetWidth; // Kích hoạt lại nhịp animation đều đặn
+    card.classList.add('flipping');
+
+    card.dataset.val = newVal;
+
+    window.setTimeout(() => {
+      bottomSpan.textContent = newVal;
+      card.classList.remove('flipping');
+    }, 640);
+  }
+
+  function updateClock(instant = false) {
     const start = new Date(startDateStr);
     const now = new Date();
-
     if (isNaN(start.getTime())) return;
 
-    // Nếu mốc thời gian nằm ở tương lai (đếm ngược) hoặc quá khứ (đếm tiến)
     const isFuture = now < start;
     const from = isFuture ? now : start;
     const to = isFuture ? start : now;
@@ -148,12 +187,26 @@ document.querySelectorAll('video').forEach(video => {
 
     const totalDays = Math.floor(Math.abs(now - start) / (1000 * 60 * 60 * 24));
 
-    document.getElementById('cntYears').textContent = years;
-    document.getElementById('cntMonths').textContent = months;
-    document.getElementById('cntDays').textContent = days;
-    document.getElementById('cntHours').textContent = String(hours).padStart(2, '0');
-    document.getElementById('cntMinutes').textContent = String(minutes).padStart(2, '0');
-    document.getElementById('cntSeconds').textContent = String(seconds).padStart(2, '0');
+    const values = {
+      cntYears: String(years).padStart(2, '0'),
+      cntMonths: String(months).padStart(2, '0'),
+      cntDays: String(days).padStart(2, '0'),
+      cntHours: String(hours).padStart(2, '0'),
+      cntMinutes: String(minutes).padStart(2, '0'),
+      cntSeconds: String(seconds).padStart(2, '0')
+    };
+
+    Object.entries(values).forEach(([id, val]) => {
+      if (instant) {
+        const card = document.getElementById(id);
+        if (card) {
+          card.dataset.val = val;
+          card.querySelectorAll('span').forEach(s => s.textContent = val);
+        }
+      } else {
+        flipTo(id, val);
+      }
+    });
 
     const titleSpan = box.querySelector('.love-counter-title span');
     const totalEl = document.getElementById('loveTotalDays');
@@ -166,7 +219,6 @@ document.querySelectorAll('video').forEach(video => {
     }
   }
 
-  updateClock();
-  setInterval(updateClock, 1000);
+  updateClock(true);
+  setInterval(() => updateClock(false), 1000);
 })();
-
