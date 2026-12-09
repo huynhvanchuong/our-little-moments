@@ -77,17 +77,77 @@ div:has(> #musicButton) {
 }
 
 /*/// 09/12/2026 edit thêm đồng hồ/////////////////////////////////////////////////////////////*/
-/* Khung thẻ lật 3D đồng bộ tuyệt đối */
+/* === ĐỒNG HỒ LẬT CHUẨN BỐ CỤC & KHỚP NHỊP NHƯ MẪU === */
+.love-counter-box {
+  max-width: 580px;
+  margin: 28px auto 44px;
+  padding: 20px 14px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(180, 140, 120, 0.25);
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(90, 60, 45, 0.06);
+}
+
+.love-counter-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #7c5c50;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.edit-date-btn {
+  background: #fdf8f5;
+  border: 1px solid rgba(180, 140, 120, 0.4);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 11px;
+  color: #7c5c50;
+  cursor: pointer;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.edit-date-btn:hover {
+  background: #f2e4dc;
+}
+
+/* Ép 6 ô nằm ngang thành 1 hàng đều nhau */
+.love-counter-grid {
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  align-items: center;
+  justify-items: center;
+}
+
+.counter-unit {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Thẻ lật phong cách Flip Clock cổ điển như video mẫu */
 .flip-card {
   position: relative;
   width: 100%;
-  max-width: 76px;
-  height: 64px;
-  border-radius: 10px;
-  font-size: 26px;
+  max-width: 74px;
+  height: 68px;
+  border-radius: 8px;
+  background: #262220;
+  color: #f7efe9;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 32px;
   font-weight: 700;
-  color: #b56556;
-  box-shadow: 0 4px 10px rgba(90, 60, 45, 0.1);
+  box-shadow: 0 4px 10px rgba(45, 32, 26, 0.18);
   user-select: none;
   font-variant-numeric: tabular-nums;
 }
@@ -99,10 +159,8 @@ div:has(> #musicButton) {
   position: absolute;
   left: 0;
   width: 100%;
-  height: 50%;
+  height: 34px; /* Đúng bằng 1/2 chiều cao 68px của thẻ */
   overflow: hidden;
-  display: flex;
-  justify-content: center;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
@@ -111,85 +169,168 @@ div:has(> #musicButton) {
 .flip-top,
 .flip-leaf-front {
   top: 0;
-  align-items: flex-end;
-  border-radius: 10px 10px 0 0;
-  border-bottom: 1px solid rgba(180, 140, 120, 0.25);
-  background: linear-gradient(180deg, #fffdfb 0%, #f7efe9 100%);
-}
-
-.flip-top span,
-.flip-leaf-front span {
-  transform: translateY(50%);
-  line-height: 1;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(180deg, #2e2927 0%, #24201e 100%);
 }
 
 /* Nửa dưới */
 .flip-bottom,
 .flip-leaf-back {
   bottom: 0;
-  align-items: flex-start;
-  border-radius: 0 0 10px 10px;
-  background: linear-gradient(180deg, #faf3ee 0%, #f3e8e0 100%);
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(180deg, #211d1b 0%, #2b2624 100%);
+}
+
+/* Căn chỉnh chữ số khớp tuyệt đối 100% giữa nửa trên và nửa dưới */
+.flip-top span,
+.flip-leaf-front span {
+  display: block;
+  width: 100%;
+  height: 68px;
+  line-height: 68px;
+  text-align: center;
+  transform: translateY(0);
 }
 
 .flip-bottom span,
 .flip-leaf-back span {
-  transform: translateY(-50%);
-  line-height: 1;
+  display: block;
+  width: 100%;
+  height: 68px;
+  line-height: 68px;
+  text-align: center;
+  transform: translateY(-34px); /* Kéo lên đúng 1/2 chiều cao thẻ */
 }
 
-/* Rãnh gập ngang giữa thẻ */
+/* Đường rãnh ngang sắc nét giữa thẻ như video mẫu */
 .flip-card::after {
   content: '';
   position: absolute;
-  top: 50%;
+  top: 33px;
   left: 0;
   right: 0;
-  height: 1px;
-  background: rgba(140, 106, 93, 0.25);
+  height: 2px;
+  background: #141110;
   z-index: 6;
   pointer-events: none;
 }
 
-/* Lá lật đồng bộ tốc độ giữa nửa trên và nửa dưới */
+/* Lá lật rơi mượt và khớp nhịp */
 .flip-leaf-front {
   z-index: 3;
   transform-origin: 50% 100%;
-  transform: perspective(360px) rotateX(0deg);
+  transform: perspective(300px) rotateX(0deg);
 }
 
 .flip-leaf-back {
   z-index: 4;
   transform-origin: 50% 0%;
-  transform: perspective(360px) rotateX(90deg);
+  transform: perspective(300px) rotateX(90deg);
 }
 
 .flip-card.flipping .flip-leaf-front {
-  animation: flipDownFront 0.28s linear forwards;
+  animation: flipDownFront 0.25s linear forwards;
 }
 
 .flip-card.flipping .flip-leaf-back {
-  animation: flipDownBack 0.28s linear 0.28s forwards;
+  animation: flipDownBack 0.25s linear 0.25s forwards;
 }
 
 @keyframes flipDownFront {
   0% {
-    transform: perspective(360px) rotateX(0deg);
+    transform: perspective(300px) rotateX(0deg);
     filter: brightness(1);
   }
   100% {
-    transform: perspective(360px) rotateX(-90deg);
-    filter: brightness(0.92);
+    transform: perspective(300px) rotateX(-90deg);
+    filter: brightness(0.75);
   }
 }
 
 @keyframes flipDownBack {
   0% {
-    transform: perspective(360px) rotateX(90deg);
-    filter: brightness(0.92);
+    transform: perspective(300px) rotateX(90deg);
+    filter: brightness(0.75);
   }
   100% {
-    transform: perspective(360px) rotateX(0deg);
+    transform: perspective(300px) rotateX(0deg);
     filter: brightness(1);
+  }
+}
+
+.counter-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #7a6860;
+}
+
+.love-total-days {
+  margin-top: 14px;
+  font-size: 13px;
+  color: #6e5b53;
+}
+
+.date-editor-panel {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(180, 140, 120, 0.3);
+  display: none;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.date-editor-panel.active {
+  display: flex;
+}
+
+.date-editor-panel input {
+  padding: 6px 10px;
+  border: 1px solid #d8c3b8;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #4a3b35;
+  background: #fff;
+}
+
+.date-editor-panel button {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #b56556;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* Trên điện thoại vẫn giữ 6 ô nằm ngang gọn gàng hoặc 3x2 cân đối */
+@media (max-width: 520px) {
+  .love-counter-grid {
+    gap: 5px !important;
+  }
+  .flip-card {
+    height: 54px;
+    font-size: 24px;
+  }
+  .flip-top,
+  .flip-bottom,
+  .flip-leaf-front,
+  .flip-leaf-back {
+    height: 27px;
+  }
+  .flip-top span,
+  .flip-leaf-front span {
+    height: 54px;
+    line-height: 54px;
+  }
+  .flip-bottom span,
+  .flip-leaf-back span {
+    height: 54px;
+    line-height: 54px;
+    transform: translateY(-27px);
+  }
+  .flip-card::after {
+    top: 26px;
   }
 }
