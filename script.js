@@ -67,10 +67,10 @@ document.querySelectorAll('video').forEach(video => {
 
 /*////////////////////////////////////////////edit 09/12/2026 add clock//////////////////////////////////////////////////////////////////////////////////*/
 // === ĐỒNG HỒ LẬT THẺ THỜI GIAN THỰC & CẬP NHẬT MỐC BẮT ĐẦU ===
+// === ĐỒNG HỒ LẬT THỜI GIAN THỰC ĐỒNG BỘ NỬA TRÊN & DƯỚI ===
 (function initLoveCounter() {
   const DEFAULT_START = '2026-09-02T00:00';
   const STORAGE_KEY = 'our_little_moments_start_date';
-
   let startDateStr = localStorage.getItem(STORAGE_KEY) || DEFAULT_START;
 
   const timeline = document.querySelector('.timeline');
@@ -80,10 +80,10 @@ document.querySelectorAll('video').forEach(video => {
     return `
       <div class="counter-unit">
         <div class="flip-card" id="${id}" data-val="00">
-          <div class="flip-top"><span>00</span></div>
-          <div class="flip-bottom"><span>00</span></div>
-          <div class="flip-leaf-front"><span>00</span></div>
-          <div class="flip-leaf-back"><span>00</span></div>
+          <div class="top">00</div>
+          <div class="bottom">00</div>
+          <div class="flap-top">00</div>
+          <div class="flap-bottom">00</div>
         </div>
         <span class="counter-label">${label}</span>
       </div>
@@ -130,36 +130,49 @@ document.querySelectorAll('video').forEach(video => {
     updateClock(true);
   });
 
-   function flipTo(id, newVal) {
-    const card = document.getElementById(id);
-    if (!card) return;
-    const currentVal = card.dataset.val;
-    if (currentVal === newVal) return;
-
-    const topSpan = card.querySelector('.flip-top span');
-    const bottomSpan = card.querySelector('.flip-bottom span');
-    const leafFrontSpan = card.querySelector('.flip-leaf-front span');
-    const leafBack = card.querySelector('.flip-leaf-back');
-    const leafBackSpan = leafBack.querySelector('span');
-
-    // Khóa lại số hiện tại trước khi bắt đầu nhịp lật mới
-    bottomSpan.textContent = currentVal;
-    topSpan.textContent = newVal;
-    leafFrontSpan.textContent = currentVal;
-    leafBackSpan.textContent = newVal;
-
-    card.classList.remove('flipping');
-    void card.offsetWidth;
-    card.classList.add('flipping');
-    card.dataset.val = newVal;
-
-    leafBack.onanimationend = () => {
-      bottomSpan.textContent = newVal;
-      card.classList.remove('flipping');
-      leafBack.onanimationend = null;
-    };
+  function setCardInstant(card, val) {
+    card.classList.remove('is-flipping');
+    card.dataset.val = val;
+    card.querySelector('.top').textContent = val;
+    card.querySelector('.bottom').textContent = val;
+    card.querySelector('.flap-top').textContent = val;
+    card.querySelector('.flap-bottom').textContent = val;
   }
 
+  function flipTo(id, newVal) {
+    const card = document.getElementById(id);
+    if (!card) return;
+    const oldVal = card.dataset.val;
+    if (oldVal === newVal) return;
+
+    // Nếu tab vừa quay lại sau khi ẩn, đồng bộ thẳng không lật chồng
+    if (document.hidden) {
+      setCardInstant(card, newVal);
+      return;
+    }
+
+    const topEl = card.querySelector('.top');
+    const bottomEl = card.querySelector('.bottom');
+    const flapTopEl = card.querySelector('.flap-top');
+    const flapBottomEl = card.querySelector('.flap-bottom');
+
+    // Khóa số cũ ở đáy và lá trên; đặt số mới ở đỉnh nền và lá dưới
+    bottomEl.textContent = oldVal;
+    flapTopEl.textContent = oldVal;
+    topEl.textContent = newVal;
+    flapBottomEl.textContent = newVal;
+
+    card.classList.remove('is-flipping');
+    void card.offsetWidth;
+    card.classList.add('is-flipping');
+    card.dataset.val = newVal;
+
+    clearTimeout(card._flipTimer);
+    card._flipTimer = setTimeout(() => {
+      bottomEl.textContent = newVal;
+      card.classList.remove('is-flipping');
+    }, 510);
+  }
 
   function updateClock(instant = false) {
     const start = new Date(startDateStr);
@@ -181,14 +194,12 @@ document.querySelectorAll('video').forEach(video => {
     if (minutes < 0) { minutes += 60; hours--; }
     if (hours < 0) { hours += 24; days--; }
     if (days < 0) {
-      const prevMonthDays = new Date(to.getFullYear(), to.getMonth(), 0).getDate();
-      days += prevMonthDays;
+      days += new Date(to.getFullYear(), to.getMonth(), 0).getDate();
       months--;
     }
     if (months < 0) { months += 12; years--; }
 
     const totalDays = Math.floor(Math.abs(now - start) / (1000 * 60 * 60 * 24));
-
     const values = {
       cntYears: String(years).padStart(2, '0'),
       cntMonths: String(months).padStart(2, '0'),
@@ -199,15 +210,10 @@ document.querySelectorAll('video').forEach(video => {
     };
 
     Object.entries(values).forEach(([id, val]) => {
-      if (instant) {
-        const card = document.getElementById(id);
-        if (card) {
-          card.dataset.val = val;
-          card.querySelectorAll('span').forEach(s => s.textContent = val);
-        }
-      } else {
-        flipTo(id, val);
-      }
+      const card = document.getElementById(id);
+      if (!card) return;
+      if (instant) setCardInstant(card, val);
+      else flipTo(id, val);
     });
 
     const titleSpan = box.querySelector('.love-counter-title span');
@@ -220,6 +226,10 @@ document.querySelectorAll('video').forEach(video => {
       totalEl.textContent = `Tổng cộng ${totalDays} ngày kể từ ${start.toLocaleDateString('vi-VN')}`;
     }
   }
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) updateClock(true);
+  });
 
   updateClock(true);
   setInterval(() => updateClock(false), 1000);
