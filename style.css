@@ -77,24 +77,24 @@ div:has(> #musicButton) {
 }
 
 /*/// 09/12/2026 edit thêm đồng hồ/////////////////////////////////////////////////////////////*/
-/* Khung đồng hồ đếm thời gian bên nhau */
+/* === ĐỒNG HỒ LẬT THẺ (FLIP CLOCK) MƯỢT MÀ === */
 .love-counter-box {
-  max-width: 560px;
-  margin: 24px auto 40px;
-  padding: 20px 16px;
+  max-width: 600px;
+  margin: 24px auto 44px;
+  padding: 22px 16px;
   background: rgba(255, 255, 255, 0.72);
   border: 1px solid rgba(180, 140, 120, 0.22);
-  border-radius: 16px;
+  border-radius: 18px;
   text-align: center;
-  box-shadow: 0 8px 24px rgba(90, 60, 45, 0.05);
+  box-shadow: 0 10px 28px rgba(90, 60, 45, 0.06);
 }
 
 .love-counter-title {
   font-size: 13px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #8c6a5d;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -111,6 +111,7 @@ div:has(> #musicButton) {
   cursor: pointer;
   text-transform: none;
   letter-spacing: 0;
+  transition: background 0.25s ease;
 }
 
 .edit-date-btn:hover {
@@ -120,30 +121,129 @@ div:has(> #musicButton) {
 .love-counter-grid {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  gap: 8px;
+  gap: 10px;
 }
 
 .counter-unit {
-  background: #faf6f2;
-  border-radius: 10px;
-  padding: 10px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
 }
 
-.counter-num {
-  display: block;
-  font-size: 20px;
+/* Khung thẻ lật 3D */
+.flip-card {
+  position: relative;
+  width: 100%;
+  max-width: 76px;
+  height: 64px;
+  border-radius: 10px;
+  font-size: 26px;
   font-weight: 700;
   color: #b56556;
-  line-height: 1.2;
+  perspective: 600px;
+  box-shadow: 0 4px 10px rgba(90, 60, 45, 0.1);
+  user-select: none;
+}
+
+.flip-top,
+.flip-bottom,
+.flip-leaf-front,
+.flip-leaf-back {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  overflow: hidden;
+  background: #fdf9f6;
+  display: flex;
+  justify-content: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Nửa trên */
+.flip-top,
+.flip-leaf-front {
+  top: 0;
+  align-items: flex-end;
+  border-radius: 10px 10px 0 0;
+  border-bottom: 1px solid rgba(180, 140, 120, 0.25);
+  background: linear-gradient(180deg, #fffdfb 0%, #f7efe9 100%);
+}
+
+.flip-top span,
+.flip-leaf-front span {
+  transform: translateY(50%);
+  line-height: 1;
+}
+
+/* Nửa dưới */
+.flip-bottom,
+.flip-leaf-back {
+  bottom: 0;
+  align-items: flex-start;
+  border-radius: 0 0 10px 10px;
+  background: linear-gradient(180deg, #faf3ee 0%, #f3e8e0 100%);
+}
+
+.flip-bottom span,
+.flip-leaf-back span {
+  transform: translateY(-50%);
+  line-height: 1;
+}
+
+/* Rãnh gập ngang giữa thẻ */
+.flip-card::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(140, 106, 93, 0.22);
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Lá lật chuyển động mượt */
+.flip-leaf-front {
+  z-index: 3;
+  transform-origin: bottom center;
+}
+
+.flip-leaf-back {
+  z-index: 4;
+  transform-origin: top center;
+  transform: rotateX(90deg);
+}
+
+.flip-card.flipping .flip-leaf-front {
+  animation: flipDownFront 0.32s cubic-bezier(0.37, 0.01, 0.94, 0.35) forwards;
+}
+
+.flip-card.flipping .flip-leaf-back {
+  animation: flipDownBack 0.32s cubic-bezier(0.15, 0.45, 0.28, 1) 0.32s forwards;
+}
+
+@keyframes flipDownFront {
+  0% { transform: rotateX(0deg); filter: brightness(1); }
+  100% { transform: rotateX(-90deg); filter: brightness(0.92); }
+}
+
+@keyframes flipDownBack {
+  0% { transform: rotateX(90deg); filter: brightness(0.92); }
+  100% { transform: rotateX(0deg); filter: brightness(1); }
 }
 
 .counter-label {
   font-size: 11px;
+  font-weight: 500;
   color: #7a6860;
 }
 
 .love-total-days {
-  margin-top: 12px;
+  margin-top: 14px;
   font-size: 13px;
   color: #6e5b53;
 }
@@ -185,7 +285,10 @@ div:has(> #musicButton) {
 @media (max-width: 520px) {
   .love-counter-grid {
     grid-template-columns: repeat(3, 1fr);
+    gap: 12px 8px;
+  }
+  .flip-card {
+    height: 58px;
+    font-size: 23px;
   }
 }
-
-
