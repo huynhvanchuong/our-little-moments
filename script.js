@@ -130,7 +130,7 @@ document.querySelectorAll('video').forEach(video => {
     updateClock(true);
   });
 
-  function flipTo(id, newVal) {
+   function flipTo(id, newVal) {
     const card = document.getElementById(id);
     if (!card) return;
     const currentVal = card.dataset.val;
@@ -139,25 +139,27 @@ document.querySelectorAll('video').forEach(video => {
     const topSpan = card.querySelector('.flip-top span');
     const bottomSpan = card.querySelector('.flip-bottom span');
     const leafFrontSpan = card.querySelector('.flip-leaf-front span');
-    const leafBackSpan = card.querySelector('.flip-leaf-back span');
+    const leafBack = card.querySelector('.flip-leaf-back');
+    const leafBackSpan = leafBack.querySelector('span');
 
-    // Thiết lập số cũ và số mới trước khi lật
+    // Khóa lại số hiện tại trước khi bắt đầu nhịp lật mới
+    bottomSpan.textContent = currentVal;
     topSpan.textContent = newVal;
     leafFrontSpan.textContent = currentVal;
     leafBackSpan.textContent = newVal;
-    bottomSpan.textContent = currentVal;
 
     card.classList.remove('flipping');
-    void card.offsetWidth; // Kích hoạt lại nhịp animation đều đặn
+    void card.offsetWidth;
     card.classList.add('flipping');
-
     card.dataset.val = newVal;
 
-    window.setTimeout(() => {
+    leafBack.onanimationend = () => {
       bottomSpan.textContent = newVal;
       card.classList.remove('flipping');
-    }, 640);
+      leafBack.onanimationend = null;
+    };
   }
+
 
   function updateClock(instant = false) {
     const start = new Date(startDateStr);
