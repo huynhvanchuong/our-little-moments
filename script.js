@@ -69,7 +69,7 @@ document.querySelectorAll('video').forEach(video => {
 // === ĐỒNG HỒ LẬT THẺ THỜI GIAN THỰC & CẬP NHẬT MỐC BẮT ĐẦU ===
 // === ĐỒNG HỒ LẬT THỜI GIAN THỰC ĐỒNG BỘ NỬA TRÊN & DƯỚI ===
 (function initLoveCounter() {
-  const DEFAULT_START = '2026-09-02T00:00';
+  const DEFAULT_START = '2026-09-02T17:00';
   const STORAGE_KEY = 'our_little_moments_start_date';
   let startDateStr = localStorage.getItem(STORAGE_KEY) || DEFAULT_START;
 
